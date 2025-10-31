@@ -251,9 +251,9 @@ const CreditSales = ({ isDarkMode, creditData, addCreditRecord, updateCreditReco
                 <SelectValue placeholder="Select fuel type" />
               </SelectTrigger>
               <SelectContent>
-                {Object.entries(fuelSettings).map(([type, config]) => (
+                {fuelTypes.map(({ type, rate }) => (
                   <SelectItem key={type} value={type}>
-                    {type} - ₹{config.price}
+                    {type} - ₹{rate}
                   </SelectItem>
                 ))}
               </SelectContent>
