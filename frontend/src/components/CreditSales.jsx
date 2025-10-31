@@ -31,6 +31,35 @@ const CreditSales = ({ isDarkMode, creditData, addCreditRecord, updateCreditReco
   const [editingId, setEditingId] = useState(null);
   const { toast } = useToast();
 
+  // Generate fuel types with date-specific rates
+  const getFuelTypesWithRates = () => {
+    if (!fuelSettings) return [];
+    
+    const localStorageService = require('../services/localStorage').default;
+    const dateSpecificRates = localStorageService.getRatesForDate(selectedDate);
+    
+    return Object.entries(fuelSettings).map(([type, config]) => {
+      let rate = config.price;
+      
+      // Check for date-specific or last changed rate
+      if (dateSpecificRates[type] !== undefined) {
+        rate = dateSpecificRates[type];
+      } else {
+        const lastChangedRate = localStorageService.getLastChangedRate(type, selectedDate);
+        if (lastChangedRate !== null) {
+          rate = lastChangedRate;
+        }
+      }
+      
+      return {
+        type,
+        rate
+      };
+    });
+  };
+  
+  const fuelTypes = getFuelTypesWithRates();
+
   // Pre-fill form when editingRecord is provided
   useEffect(() => {
     if (editingRecord) {
