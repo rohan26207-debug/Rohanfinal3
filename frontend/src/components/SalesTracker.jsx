@@ -63,11 +63,34 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
     }
   }, [formResetKey, editingRecord, editingId]);
 
-  // Generate fuel types from settings (with safety check)
-  const fuelTypes = fuelSettings ? Object.entries(fuelSettings).map(([type, config]) => ({
-    type,
-    rate: config.price
-  })) : [];
+  // Generate fuel types from settings with date-specific rates (with safety check)
+  const getFuelTypesWithRates = () => {
+    if (!fuelSettings) return [];
+    
+    const localStorageService = require('../services/localStorage').default;
+    const dateSpecificRates = localStorageService.getRatesForDate(selectedDate);
+    
+    return Object.entries(fuelSettings).map(([type, config]) => {
+      let rate = config.price;
+      
+      // Check for date-specific or last changed rate
+      if (dateSpecificRates[type] !== undefined) {
+        rate = dateSpecificRates[type];
+      } else {
+        const lastChangedRate = localStorageService.getLastChangedRate(type, selectedDate);
+        if (lastChangedRate !== null) {
+          rate = lastChangedRate;
+        }
+      }
+      
+      return {
+        type,
+        rate
+      };
+    });
+  };
+  
+  const fuelTypes = getFuelTypesWithRates();
 
   // Generate nozzles for a specific fuel type
   const generateNozzlesForFuelType = (fuelType) => {
