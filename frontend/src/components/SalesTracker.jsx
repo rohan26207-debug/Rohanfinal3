@@ -227,6 +227,16 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
       return;
     }
 
+    // Check for calculation errors (e.g., invalid readings)
+    if (calculation.error) {
+      toast({
+        title: "Invalid Reading",
+        description: calculation.error,
+        variant: "destructive"
+      });
+      return;
+    }
+
     const saleRecord = {
       id: editingId || Date.now(),
       date: selectedDate,
