@@ -319,9 +319,9 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
                   <SelectValue placeholder="Select fuel type" />
                 </SelectTrigger>
                 <SelectContent>
-                  {fuelSettings ? Object.entries(fuelSettings).map(([type, config]) => (
+                  {fuelTypes.length > 0 ? fuelTypes.map(({ type, rate }) => (
                     <SelectItem key={type} value={type}>
-                      {type} - ₹{config.price}
+                      {type} - ₹{rate}
                     </SelectItem>
                   )) : (
                     <SelectItem value="" disabled>Select fuel type</SelectItem>
