@@ -143,12 +143,30 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
 
   const handleFuelChange = (fuelType) => {
     const fuelConfig = fuelSettings && fuelSettings[fuelType];
+    
+    // Get date-specific rate or last changed rate for this fuel type
+    const localStorageService = require('../services/localStorage').default;
+    const dateSpecificRates = localStorageService.getRatesForDate(selectedDate);
+    
+    let rateToUse = fuelConfig ? fuelConfig.price : '';
+    
+    // Check if there's a date-specific or last changed rate
+    if (dateSpecificRates[fuelType] !== undefined) {
+      rateToUse = dateSpecificRates[fuelType];
+    } else {
+      // If no date-specific rate, get last changed rate
+      const lastChangedRate = localStorageService.getLastChangedRate(fuelType, selectedDate);
+      if (lastChangedRate !== null) {
+        rateToUse = lastChangedRate;
+      }
+    }
+    
     setFormData(prev => ({
       ...prev,
       fuelType,
       nozzle: '', // Clear nozzle selection when fuel type changes
       startReading: '', // Clear start reading when fuel type changes
-      rate: fuelConfig ? fuelConfig.price.toString() : ''
+      rate: rateToUse.toString()
     }));
   };
 
