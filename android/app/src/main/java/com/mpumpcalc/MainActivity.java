@@ -44,7 +44,8 @@ import java.io.OutputStream;
 public class MainActivity extends AppCompatActivity {
 
     private WebView webView;
-    private static final String APP_URL = "https://mupro-alpha.vercel.app/"; // Change to your deployed URL
+    // Load from local assets for offline functionality
+    private static final String APP_URL = "file:///android_asset/index.html";
     private static final int SELECT_JSON_FILE_REQUEST = 102;
 
     @Override
