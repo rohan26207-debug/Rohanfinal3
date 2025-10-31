@@ -36,8 +36,21 @@ const PriceConfiguration = ({
     
     const prices = {};
     Object.entries(fuelSettings).forEach(([fuelType, config]) => {
-      // Use date-specific rate if available, otherwise use global setting
-      prices[fuelType] = (dateSpecificRates[fuelType] || config.price).toString();
+      // Priority: 1. Date-specific rate 2. Last changed rate 3. Global setting
+      let rateToUse = config.price;
+      
+      if (dateSpecificRates[fuelType] !== undefined) {
+        // Use date-specific rate if it exists
+        rateToUse = dateSpecificRates[fuelType];
+      } else {
+        // If no date-specific rate, use last changed rate from previous dates
+        const lastChangedRate = localStorageService.getLastChangedRate(fuelType, selectedDate);
+        if (lastChangedRate !== null) {
+          rateToUse = lastChangedRate;
+        }
+      }
+      
+      prices[fuelType] = rateToUse.toString();
     });
     setTempPrices(prices);
   }, [selectedDate, fuelSettings]);
