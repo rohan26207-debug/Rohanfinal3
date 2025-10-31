@@ -206,6 +206,12 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
     if (!startReading || !endReading || !rate) return null;
     
     const liters = parseFloat(endReading) - parseFloat(startReading);
+    
+    // Handle cases where end reading is less than or equal to start reading
+    if (liters <= 0) {
+      return { liters: '0.00', amount: '0.00', error: 'End reading must be greater than start reading' };
+    }
+    
     const amount = liters * parseFloat(rate);
     
     return { liters: liters.toFixed(2), amount: amount.toFixed(2) };
