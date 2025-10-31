@@ -217,7 +217,7 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
     }
 
     const calculation = calculateSale();
-    if (!calculation || calculation.liters <= 0) {
+    if (!calculation) {
       return;
     }
 
