@@ -91,12 +91,6 @@ const CreditSales = ({ isDarkMode, creditData, addCreditRecord, updateCreditReco
     }
   }, [formResetKey, editingRecord, editingId]);
 
-  // Generate fuel types from settings
-  const fuelTypes = Object.entries(fuelSettings).map(([type, config]) => ({
-    type,
-    rate: config.price
-  }));
-
   const handleFuelChange = (fuelType) => {
     const fuelConfig = fuelSettings[fuelType];
     
