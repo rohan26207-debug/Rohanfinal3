@@ -237,6 +237,27 @@ class LocalStorageService {
     return {};
   }
 
+  // Get the last changed rate for a specific fuel type before the given date
+  getLastChangedRate(fuelType, beforeDate) {
+    const rates = this.getAllRates();
+    
+    // Get all dates with rates, sorted in descending order
+    const allDates = Object.keys(rates)
+      .filter(d => d < beforeDate)
+      .sort()
+      .reverse();
+    
+    // Find the most recent date that has a rate for this fuel type
+    for (const date of allDates) {
+      if (rates[date][fuelType] !== undefined) {
+        return rates[date][fuelType];
+      }
+    }
+    
+    // No previous rate found
+    return null;
+  }
+
   // Data filtering methods
   getDataByDate(dataType, date) {
     let data = [];
