@@ -389,27 +389,19 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
           </div>
 
           {calculation && (
-            <div className={`${
-              calculation.error 
-                ? `bg-red-50 border border-red-200 ${isDarkMode ? 'bg-red-900/20 border-red-700' : ''}` 
-                : `bg-green-50 border border-green-200 ${isDarkMode ? 'bg-green-900/20 border-green-700' : ''}`
-            } rounded-lg p-4`}>
-              {calculation.error ? (
-                <div className="text-center">
-                  <p className="text-sm text-red-600 font-medium">{calculation.error}</p>
+            <div className={`bg-green-50 border border-green-200 rounded-lg p-4 ${
+              isDarkMode ? 'bg-green-900/20 border-green-700' : ''
+            }`}>
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div>
+                  <p className="text-sm text-green-600">Liters</p>
+                  <p className="text-xl font-bold text-green-700">{calculation.liters}</p>
                 </div>
-              ) : (
-                <div className="grid grid-cols-2 gap-4 text-center">
-                  <div>
-                    <p className="text-sm text-green-600">Liters</p>
-                    <p className="text-xl font-bold text-green-700">{calculation.liters}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-green-600">Amount</p>
-                    <p className="text-xl font-bold text-green-700">₹{calculation.amount}</p>
-                  </div>
+                <div>
+                  <p className="text-sm text-green-600">Amount</p>
+                  <p className="text-xl font-bold text-green-700">₹{calculation.amount}</p>
                 </div>
-              )}
+              </div>
             </div>
           )}
 
