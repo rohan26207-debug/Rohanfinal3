@@ -32,7 +32,7 @@ const CreditSales = ({ isDarkMode, creditData, addCreditRecord, updateCreditReco
   const { toast } = useToast();
 
   // Generate fuel types with date-specific rates
-  const getFuelTypesWithRates = () => {
+  const fuelTypes = React.useMemo(() => {
     if (!fuelSettings) return [];
     
     const localStorageService = require('../services/localStorage').default;
@@ -56,9 +56,7 @@ const CreditSales = ({ isDarkMode, creditData, addCreditRecord, updateCreditReco
         rate
       };
     });
-  };
-  
-  const fuelTypes = getFuelTypesWithRates();
+  }, [fuelSettings, selectedDate]);
 
   // Pre-fill form when editingRecord is provided
   useEffect(() => {
