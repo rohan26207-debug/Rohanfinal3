@@ -64,7 +64,7 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
   }, [formResetKey, editingRecord, editingId]);
 
   // Generate fuel types from settings with date-specific rates (with safety check)
-  const getFuelTypesWithRates = () => {
+  const fuelTypes = React.useMemo(() => {
     if (!fuelSettings) return [];
     
     const localStorageService = require('../services/localStorage').default;
@@ -88,9 +88,7 @@ const SalesTracker = ({ isDarkMode, salesData, addSaleRecord, updateSaleRecord, 
         rate
       };
     });
-  };
-  
-  const fuelTypes = getFuelTypesWithRates();
+  }, [fuelSettings, selectedDate]);
 
   // Generate nozzles for a specific fuel type
   const generateNozzlesForFuelType = (fuelType) => {
